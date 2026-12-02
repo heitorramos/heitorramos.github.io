@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - futurelab/
 website:
   favicon: imgs/favicon.jpeg
   title: "Heitor S. Ramos"

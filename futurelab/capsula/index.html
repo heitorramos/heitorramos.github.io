@@ -67,6 +67,7 @@ button:disabled{opacity:.5;cursor:default}
 .rank th,.rank td{text-align:left;padding:10px 8px;border-bottom:1px solid light-dark(#e4e1f3,#34344f);vertical-align:top}
 .rank td.n{text-align:right;white-space:nowrap}
 .rank tr:first-child td{color:var(--hl);font-weight:600}
+.prazo-tag{display:inline-block;margin:-12px 0 20px;padding:6px 14px;border:1.5px solid var(--hl);border-radius:999px;font-size:15px;color:var(--hl)}
 .hide{display:none!important}
 .pulse{animation:pulso 2.4s ease-in-out infinite}
 @keyframes pulso{50%{opacity:.55}}
@@ -113,6 +114,7 @@ button:disabled{opacity:.5;cursor:default}
   <section>
    <h2 id="fTit">Suas três previsões</h2>
    <p class="apoio" id="fApoio">Chute com coragem. Ninguém vê nada até dezembro de 2027.</p>
+   <p class="prazo-tag" id="prazoTag">Lacre a sua até <b>31/12/2026</b>.</p>
    <div id="aviso" class="box hide"></div>
    <form id="f" novalidate>
     <div class="q"><label for="nome">Seu nome</label><small>Como a turma te reconhece.</small><input id="nome" maxlength="60" autocomplete="name" required></div>
@@ -155,7 +157,7 @@ tick();setInterval(tick,30000);
 let minha=null;try{minha=JSON.parse(localStorage.getItem('fl-capsula-2027'))}catch(e){}
 function render(){
  if(minha){$('mNome').textContent=minha.nome;$('mP').textContent=minha.pessoas;$('mA').textContent=minha.a1;$('mO').textContent=minha.ousada;show($('minha'),true);show($('f'),false);$('fTit').textContent='Sua cápsula';$('fApoio').textContent='Guardada. Agora é esperar e torcer.'}
- else if(new Date()>=FECHA){$('aviso').textContent='O prazo para lacrar terminou em 31/12/2026.';show($('aviso'),true);show($('f'),false)}
+ else if(new Date()>=FECHA){$('aviso').textContent='O prazo para lacrar terminou em 31/12/2026.';show($('prazoTag'),false);show($('aviso'),true);show($('f'),false)}
 }
 render();
 $('f').addEventListener('submit',async e=>{

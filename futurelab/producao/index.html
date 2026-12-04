@@ -281,7 +281,7 @@ b,strong{font-weight:700}a{color:var(--accent)}:focus-visible{outline:2px solid 
   <div>
     <p class="tag">Construindo o futuro por meio da transformação digital.</p>
     <p>FutureLab · Laboratório de Pesquisa e Inovação do Departamento de Ciência da Computação da UFMG.</p>
-    <p>Dados: currículos Lattes de Heitor Ramos, Antonio Loureiro, Martín Ravetti, Marcelo Costa e Frederico Guimarães, coletados e deduplicados pelo scriptLattes V.2025.09 em 02/12/2026, com produções de 1993 a 2026.</p><p>Contamos cada trabalho uma vez. Além da deduplicação do scriptLattes, unimos versões do mesmo trabalho (título igual ou quase igual, com até dois anos de diferença) e mantemos a versão mais completa: periódico, livro, capítulo, congresso, resumo e apresentação, nessa ordem. Orientações contam uma vez por orientando e nível; projetos e prêmios, uma vez por título. Os números podem refletir inconsistências no preenchimento dos currículos.</p>
+    <p>Dados: currículos Lattes de Antonio Loureiro, Frederico Guimarães, Heitor Ramos, Marcelo Costa e Martín Ravetti, coletados e deduplicados pelo scriptLattes V.2025.09 em 02/12/2026, com produções de 1993 a 2026.</p><p>Contamos cada trabalho uma vez. Além da deduplicação do scriptLattes, unimos versões do mesmo trabalho (título igual ou quase igual, com até dois anos de diferença) e mantemos a versão mais completa: periódico, livro, capítulo, congresso, resumo e apresentação, nessa ordem. Orientações contam uma vez por orientando e nível; projetos e prêmios, uma vez por título. Os números podem refletir inconsistências no preenchimento dos currículos.</p>
   </div>
 </div></footer>
 
@@ -297,7 +297,7 @@ const GROUPS=[{k:'per',l:'Artigos em periódicos',c:'--roxo'},{k:'con',l:'Trabal
 const G2={per:'per',con:'con',cap:'liv',liv:'liv',rex:'res',res:'res',apr:'out',out:'out',jor:'out',ace:'out'};
 const TN={per:'Artigo em periódico',con:'Trabalho completo em congresso',cap:'Capítulo de livro',liv:'Livro',rex:'Resumo expandido',res:'Resumo em congresso',apr:'Apresentação de trabalho',out:'Outra produção',jor:'Texto em jornal ou revista',ace:'Artigo aceito'};
 const gcol=k=>css(GROUPS.find(g=>g.k===k).c);
-const MC=['--ciano','--roxo','--anil','--azul','--violeta'];
+const MC=['--roxo','--violeta','--ciano','--azul','--anil'];
 const tip=document.getElementById('tip');
 const showTip=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;const r=tip.getBoundingClientRect();let x=e.clientX+16,y=e.clientY+16;if(x+r.width>innerWidth-8)x=e.clientX-r.width-16;if(y+r.height>innerHeight-8)y=e.clientY-r.height-16;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'};
 const hideTip=()=>tip.style.opacity=0;
@@ -356,7 +356,7 @@ document.getElementById('heat').innerHTML=hh;
 const tot=M.map((_,i)=>P.filter(p=>p.m.includes(i)).length);
 const pairs=Object.entries(D.pares_dedup).map(([k,w])=>{const[a,b]=k.split('-').map(Number);return{a,b,w}});
 const nEl=document.getElementById('net'),nSvg=nEl.querySelector('svg');
-const pos=[0,1,3,4,2];let hov=-1;
+const pos=[2,0,3,1,4];let hov=-1;
 const drawN=()=>{const W=nEl.clientWidth,H=nEl.clientHeight;if(!W)return;const cx=W/2,cy=H/2,R=Math.min(W*.36,H*.33),rmax=Math.min(56,W/9);
  const xy=M.map((_,i)=>{const ang=-Math.PI/2+pos.indexOf(i)*2*Math.PI/M.length;return[cx+R*Math.cos(ang),cy+R*Math.sin(ang)]});
  const rr=tot.map(t=>Math.max(14,Math.sqrt(t/Math.max(...tot))*rmax));let o='';

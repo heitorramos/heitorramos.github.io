@@ -156,9 +156,9 @@ b,strong{font-weight:700}a{color:var(--accent)}:focus-visible{outline:2px solid 
 </style>
 <section class="band" id="rede"><div class="wrap">
   <div class="head"><div><h2>Sozinhos, publicamos. Juntos, conectamos…</h2>
-  <p class="lead">56 produções reúnem dois ou mais pesquisadores do FutureLab.</p></div></div>
+  <p class="lead">Heitor e Antonio formam a dupla mais forte: 38 produções em coautoria.</p></div></div>
   <div class="two">
-    <div class="card"><h3>Rede de coautoria interna</h3><p class="sub">O tamanho do círculo segue a produção de cada um no acervo. A linha indica produções em comum.</p><div class="fig" id="net"><svg></svg></div></div>
+    <div class="card"><h3>Rede de coautoria interna</h3><p class="sub">Grafo de colaborações do scriptLattes. O círculo segue a produção de cada um no Lattes, e o número na linha indica as produções em comum.</p><div class="fig" id="net"><svg></svg></div></div>
     <div class="card"><h3>Ciência cada vez mais coletiva</h3><p class="sub">Média de autores por artigo em periódico ou trabalho em congresso: de <b>3,0 em 2000</b> para <b>5,1 em 2026</b>.</p><div class="fig" id="authors"><svg></svg></div></div>
   </div>
 </div></section>
@@ -176,9 +176,9 @@ b,strong{font-weight:700}a{color:var(--accent)}:focus-visible{outline:2px solid 
 </style>
 <section class="band" id="pessoas"><div class="wrap">
   <div class="head"><div><h2>Cinco trajetórias. Um laboratório…</h2>
-  <p class="lead">Produções no acervo e o ritmo anual de artigos e congressos de cada pesquisador.</p></div></div>
+  <p class="lead">Produção de cada pesquisador, como o scriptLattes registra no currículo, e o ritmo anual de artigos e congressos.</p></div></div>
   <div class="people" id="people"></div>
-  <p class="note">Bolsa de produtividade do CNPq conforme o Lattes. Contagens no acervo do grupo, já sem duplicatas; uma produção em coautoria conta para cada autor.</p>
+  <p class="note">Bolsa de produtividade do CNPq conforme o Lattes. Totais individuais do scriptLattes, a partir do Lattes de cada pesquisador. Somados, passam do total do grupo, porque uma produção em coautoria aparece no currículo de cada autor.</p>
 </div></section>
 
 <style>
@@ -286,7 +286,7 @@ b,strong{font-weight:700}a{color:var(--accent)}:focus-visible{outline:2px solid 
 </div></footer>
 
 <div class="tip" id="tip" role="tooltip"></div>
-<script src="data.js?v=20261203-2300"></script>
+<script src="data.js?v=20261203-2305"></script>
 <script>
 {
 const D=window.FL_DATA, P=D.pubs, M=D.membros;
@@ -353,8 +353,8 @@ for(const k in T){hh+=`<span class="tl">${esc(k)}</span>`+T[k].map((v,i)=>{const
 document.getElementById('heat').innerHTML=hh;
 
 /* rede */
-const tot=M.map((_,i)=>P.filter(p=>p.m.includes(i)).length);
-const pairs=Object.entries(D.pares_dedup).map(([k,w])=>{const[a,b]=k.split('-').map(Number);return{a,b,w}});
+const tot=M.map(m=>m.total);
+const pairs=D.edges.map(e=>({a:e.s,b:e.t,w:e.w}));
 const nEl=document.getElementById('net'),nSvg=nEl.querySelector('svg');
 const pos=[2,0,3,1,4];let hov=-1;
 const drawN=()=>{const W=nEl.clientWidth,H=nEl.clientHeight;if(!W)return;const cx=W/2,cy=H/2,R=Math.min(W*.36,H*.33),rmax=Math.min(56,W/9);
@@ -392,12 +392,12 @@ const PY=Object.keys(D.projetos_ativos).map(Number);
 line(document.getElementById('proj'),PY,PY.map(y=>D.projetos_ativos[y]),{fmtv:v=>Math.round(v)+'',area:true,min:0,max:32});
 
 /* pessoas */
-const sp=i=>{const c={};P.forEach(p=>{if(p.m.includes(i)&&(p.t==='per'||p.t==='con')&&p.a)c[p.a]=(c[p.a]||0)+1});const ys=YRS.map(y=>c[y]||0),mx=Math.max(...ys,1);
+const sp=i=>{const c=M[i].per_year||{};const ys=YRS.map(y=>c[y]||0),mx=Math.max(...ys,1);
  const pts=ys.map((v,k)=>`${k/(ys.length-1)*300},${60-v/mx*54}`).join(' ');
  return`<svg viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,62 ${pts} 300,62" fill="${css(MC[i])}" opacity=".22"/><polyline points="${pts}" fill="none" stroke="${css(MC[i])}" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><span class="meta">1993 · artigos e congressos por ano · 2026</span>`};
 document.getElementById('people').innerHTML=M.map((m,i)=>`<article class="card person"><h3>${esc(m.nome)}</h3>
  <p class="meta">${m.bolsa?'Bolsista de Produtividade CNPq · '+esc(m.bolsa):'Pesquisador'} · Lattes atualizado em ${esc(m.atualizacao)}</p>
- <div class="big">${fmt(tot[i])}<small>produções no acervo</small></div>${sp(i)}
+ <div class="big">${fmt(tot[i])}<small>produções bibliográficas no Lattes · ${m.cont.artigos_periodicos} em periódicos, ${m.cont.trabalhos_completos_congressos} em congressos</small></div>${sp(i)}
  ${m.linhas&&m.linhas.length?'<ul>'+m.linhas.slice(0,3).map(l=>`<li>${esc(l)}</li>`).join('')+'</ul>':''}
  <div class="acts"><button class="lnk" data-m="${i}" type="button">Ver produções</button>${m.lattes?`<a class="lnk" href="${esc(m.lattes)}" target="_blank" rel="noopener">Lattes</a>`:''}</div></article>`).join('');
 
